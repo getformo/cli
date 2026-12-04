@@ -30,6 +30,9 @@ importers:
       axios:
         specifier: ^1.20.0
         version: 1.20.0
+      follow-redirects:
+        specifier: ^1.16.2
+        version: 1.16.2
       incur:
         specifier: 0.4.26
         version: 0.4.26(patch_hash=01acbccc58f6818ad6d5bc7dce43998ab2e03281fdfbbad0e78dce44bd9ed0e2)

@@ -26,7 +26,9 @@ overrides:
   # exact version; package.json pins the same version.
   'zod@>=4.0.0 <4.6.6': '4.6.6'
   # follow-redirects <1.16.2: GHSA-q3jh-wrc6-jgq8, GHSA-8r9p-f939-6h3c,
-  # GHSA-mrwp-f3q8-3g9p (HIGH; axios transitive, runtime). Exact version.
+  # GHSA-mrwp-f3q8-3g9p (HIGH; axios transitive, runtime). Exact version here;
+  # package.json also lists a ^1.16.2 floor so npm consumers dedupe axios's
+  # ^1.16.0 request up to the patched release.
   'follow-redirects@<1.16.2': '1.16.2'
   # cross-spawn <7.1.2: GHSA-ghv9-86vm-4v8m (CRITICAL), GHSA-m6qr-m48x-3xhh
   # (HIGH). Dev only (eslint, mocha).
