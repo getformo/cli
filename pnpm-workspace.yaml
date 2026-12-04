@@ -1,4 +1,10 @@
 minimumReleaseAge: 10080
+# Temporary exact-version exceptions for releases intentionally adopted before
+# the seven-day minimum release age.
+minimumReleaseAgeExclude:
+  # Remove after 2026-12-06, once 7.1.2 is seven days old. Security fix
+  # (GHSA-ghv9-86vm-4v8m, critical), see the cross-spawn override.
+  - 'cross-spawn@7.1.2'
 blockExoticSubdeps: true
 trustPolicy: no-downgrade
 # Exact legacy releases whose newer lines have stronger registry attestations.
@@ -16,7 +22,17 @@ overrides:
   # zod <4.4.0: prototype pollution + missing input validation
   # (AIKIDO-2026-10706/-10707; @modelcontextprotocol/server transitive).
   # Raised to 4.6.0 for AIKIDO-2026-500926 and two related low advisories.
-  'zod': '>=4.6.0 <5'
+  # Pinned to 4.6.6 for GHSA-mrhx-c7xc-m3w5 (HIGH). Runtime dependency, so
+  # exact version; package.json pins the same version.
+  'zod@>=4.0.0 <4.6.6': '4.6.6'
+  # follow-redirects <1.16.2: GHSA-q3jh-wrc6-jgq8, GHSA-8r9p-f939-6h3c,
+  # GHSA-mrwp-f3q8-3g9p (HIGH; axios transitive, runtime). Exact version here;
+  # package.json also lists a ^1.16.2 floor so npm consumers dedupe axios's
+  # ^1.16.0 request up to the patched release.
+  'follow-redirects@<1.16.2': '1.16.2'
+  # cross-spawn <7.1.2: GHSA-ghv9-86vm-4v8m (CRITICAL), GHSA-m6qr-m48x-3xhh
+  # (HIGH). Dev only (eslint, mocha).
+  'cross-spawn@>=7.0.0 <7.1.2': '7.1.2'
   # @toon-format/toon <2.3.1: prototype pollution (CVE-2026-82404, HIGH);
   # yaml <2.9.1: DoS (AIKIDO-2026-683761). Both incur transitives. These
   # overrides only shape our own lockfile; the matching floors are also
